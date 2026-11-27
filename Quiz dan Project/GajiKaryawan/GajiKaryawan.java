@@ -1,4 +1,4 @@
-package Main;
+package GajiKaryawan;
 
 import java.util.Scanner;
 
