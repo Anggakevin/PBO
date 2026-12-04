@@ -1,0 +1,59 @@
+# Pertemuan 10 — Polymorphism
+
+## Deskripsi
+Pada pertemuan ini dipelajari konsep Polymorphism dalam
+Pemrograman Berorientasi Objek (OOP).
+
+Polymorphism berasal dari kata poly yang berarti banyak
+dan morph yang berarti bentuk.
+
+Polymorphism merupakan kemampuan kode yang sama untuk
+digunakan dengan jenis objek berbeda, sehingga setiap
+objek dapat memiliki perilaku yang berbeda.
+
+## Penerapan pada Proyek
+
+Judul proyek: Sistem Penghitung Gaji Karyawan
+
+Polymorphism diterapkan melalui class Karyawan sebagai
+superclass dan beberapa subclass, yaitu:
+
+- KaryawanTetap
+- KaryawanKontrak
+- Manajer
+
+Ketiga subclass memiliki implementasi method hitungBonus()
+yang berbeda.
+
+## Implementasi Polymorphism
+
+1. Variabel Karyawan k digunakan sebagai referensi superclass.
+2. Objek KaryawanTetap, KaryawanKontrak, atau Manajer
+   dapat disimpan ke variabel tersebut.
+3. Method prosesGaji(Karyawan k) menerima berbagai jenis
+   objek karyawan.
+4. Method hitungBonus() dijalankan sesuai jenis objek
+   yang digunakan.
+5. Method getJenis() dan getInfoKhusus() juga di-override
+   oleh masing-masing subclass.
+
+## Konsep yang Digunakan
+
+- Inheritance menggunakan extends.
+- Method overriding menggunakan @Override.
+- Superclass sebagai tipe referensi.
+- Dynamic method dispatch.
+
+## Kesimpulan
+
+Polymorphism memungkinkan satu method memiliki perilaku
+berbeda sesuai objek yang memanggilnya.
+
+Pada proyek Sistem Penghitung Gaji Karyawan, perhitungan
+bonus karyawan tetap, kontrak, dan manajer memiliki
+aturan yang berbeda meskipun menggunakan nama method
+yang sama, yaitu hitungBonus().
+
+## File Program
+
+- GajiKaryawan.java
