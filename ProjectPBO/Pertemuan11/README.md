@@ -1,55 +1,53 @@
-# PERTEMUAN 11 – EXCEPTION HANDLING
-## Proyek: Sistem Penghitung Gaji Karyawan
+# PBO – Pertemuan 11: Exception Handling
 
-### 1. Deskripsi
-Pada pertemuan 11, materi yang dipelajari adalah Exception Handling.
-Exception Handling digunakan untuk menangani kesalahan yang terjadi ketika
-program dijalankan agar program dapat memberikan penanganan yang sesuai.
+## Pendahuluan
+Pada praktikum pertemuan 11 ini, materi yang dipelajari adalah *Exception Handling* pada Java. Exception Handling merupakan mekanisme untuk menangani kesalahan yang terjadi saat program dijalankan agar program dapat memberikan pesan kesalahan dan tetap berjalan sesuai alur yang ditentukan.
 
-Pada proyek Sistem Penghitung Gaji Karyawan, Exception Handling diterapkan
-untuk menangani kesalahan input dan validasi data karyawan.
+Beberapa konsep yang digunakan dalam praktikum ini adalah `try`, `catch`, `finally`, dan `throws`.
 
-### 2. Materi yang Diterapkan
+## Penjelasan Soal
 
-- **Try-Catch**  
-  Digunakan untuk menangani kesalahan ketika pengguna memasukkan data yang
-  tidak sesuai dengan tipe data yang dibutuhkan.
+### Soal 1 – Penanganan Array Index
+Soal ini membahas penanganan kesalahan ketika program mengakses indeks array yang tidak tersedia. Kesalahan tersebut termasuk `ArrayIndexOutOfBoundsException`.
 
-- **NumberFormatException**  
-  Digunakan untuk menangani input angka yang tidak dapat dikonversi menjadi
-  tipe data numerik.
+Program menggunakan blok `try` untuk menjalankan proses akses array. Jika terjadi kesalahan, blok `catch` akan menangkap exception tersebut dan menampilkan pesan. Sementara itu, blok `finally` tetap dijalankan meskipun terjadi kesalahan.
 
-- **Multi-Catch**  
-  Digunakan untuk menangani lebih dari satu jenis exception dalam satu blok
-  `catch`.
+### Soal 2 – Identifikasi Jenis Exception
 
-- **Throw**  
-  Digunakan untuk melempar exception ketika data yang dimasukkan tidak
-  memenuhi ketentuan.
+Pada soal ini, terdapat beberapa kondisi kesalahan pada program Java yang perlu diidentifikasi jenis exception-nya.
 
-- **Finally**  
-  Digunakan untuk menjalankan bagian kode yang tetap perlu dieksekusi,
-  termasuk ketika terjadi exception.
+1. **ArithmeticException**  
+   Terjadi ketika program melakukan operasi pembagian dengan angka nol.
 
-### 3. Penerapan pada Program
+2. **NullPointerException**  
+   Terjadi ketika program memanggil method `length()` pada variabel yang bernilai `null`.
 
-Exception Handling diterapkan pada proses input dan pengolahan data gaji
-karyawan, seperti:
+3. **NumberFormatException**  
+   Terjadi ketika program mencoba mengubah teks `"sepuluh"` menjadi tipe data integer, padahal teks tersebut bukan angka yang valid.
 
-1. Menangani input gaji pokok yang bukan angka.
-2. Menangani input jam lembur yang tidak sesuai.
-3. Memvalidasi data sebelum proses perhitungan gaji.
-4. Menampilkan pesan kesalahan ketika input tidak valid.
-5. Menjalankan proses penutupan Scanner menggunakan `finally`.
+4. **ArrayIndexOutOfBoundsException**  
+   Terjadi ketika program mencoba mengakses indeks ke-5 pada array yang hanya memiliki indeks 0 sampai 1.
 
-### 4. Tujuan
-- Mencegah program berhenti secara tiba-tiba akibat kesalahan input.
-- Membantu pengguna mengetahui kesalahan yang terjadi.
-- Memastikan data karyawan sesuai sebelum diproses.
-- Membuat program lebih terstruktur dalam menangani kesalahan.
+Dari soal ini, dapat dipahami bahwa setiap exception memiliki penyebab yang berbeda. Dengan mengenali jenis exception, programmer dapat menentukan penanganan kesalahan yang sesuai.
 
-### 5. Kesimpulan
-Dengan menerapkan Exception Handling, Sistem Penghitung Gaji Karyawan dapat
-menangani kesalahan input dan validasi data dengan lebih baik. Materi ini
-membantu meningkatkan keandalan program sehingga proses penghitungan gaji
-dapat berjalan dengan lebih terkontrol.
+### Soal 3 – Penanganan Kesalahan Input
+Soal ini membahas cara menangani input yang tidak sesuai dengan tipe data yang dibutuhkan program.
+
+Exception `InputMismatchException` digunakan untuk menangani kesalahan ketika pengguna memasukkan data dengan tipe yang tidak sesuai. Program akan menampilkan pesan kesalahan, kemudian membaca ulang input agar pengguna dapat memasukkan data yang benar.
+
+### Soal 4 – Penggunaan Throws
+Soal ini menjelaskan penggunaan `throws` untuk menyatakan bahwa sebuah method dapat menghasilkan exception yang perlu ditangani oleh pemanggilnya.
+
+Pada program ini, proses penarikan saldo memiliki beberapa kondisi, seperti jumlah penarikan yang tidak valid atau saldo yang tidak mencukupi. Jika kondisi tersebut terjadi, exception akan dilempar dan ditangani menggunakan blok `catch` pada method utama.
+
+### Soal 5 – Multiple Catch dan Finally
+Soal ini membahas penanganan lebih dari satu jenis exception dalam satu program.
+
+Program menangani `InputMismatchException` ketika pengguna memasukkan data yang bukan angka, serta `ArithmeticException` ketika terjadi pembagian dengan nol. Program juga menggunakan perulangan agar pengguna dapat mencoba memasukkan data kembali setelah terjadi kesalahan.
+
+Blok `finally` digunakan untuk menampilkan pesan bahwa proses pengecekan telah selesai. Blok ini tetap dijalankan baik ketika proses berhasil maupun ketika terjadi exception.
+
+## Kesimpulan
+Berdasarkan praktikum ini, dapat disimpulkan bahwa Exception Handling sangat berguna untuk mengantisipasi kesalahan saat program dijalankan. Penggunaan `try` dan `catch` membantu menangani kesalahan, `finally` memastikan proses tertentu tetap dijalankan, sedangkan `throws` digunakan untuk meneruskan penanganan exception kepada pemanggil method.
+
+Dengan memahami konsep tersebut, program Java dapat dibuat lebih terstruktur dan mampu menangani berbagai kondisi kesalahan dengan lebih baik.
