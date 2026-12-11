@@ -1,14 +1,4 @@
-package fai
-
-
-
-
-
-
-
-
-
-;
+package fai;
 
 import java.util.Scanner;
 
