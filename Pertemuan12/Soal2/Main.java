@@ -40,7 +40,7 @@ public class Main {
 
                 if (jam <= 0) {
                     throw new IllegalArgumentException(
-                        "Lama parkir harus lebih dari 0."
+                        "jam parkir harus lebih dari 0."
                     );
                 }
 

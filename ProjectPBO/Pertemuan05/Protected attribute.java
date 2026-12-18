@@ -1,1 +1,0 @@
-protected String departemen = "Umum";

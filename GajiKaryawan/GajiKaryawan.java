@@ -1,11 +1,19 @@
 package GajiKaryawan;
 
-import java.util.Scanner;
+/*
+ * P1: Persiapan lingkungan Java
+ * P1 merupakan tahap instalasi
+ */
+
+import java.util.*;
 
 public class GajiKaryawan {
 
     // P2 dan P7: static variable
     static final double BATAS_PAJAK = 5000000;
+
+    // P12: Java Collection menggunakan ArrayList
+    static ArrayList<Karyawan> daftarKaryawan = new ArrayList<>();
 
     // P3: switch untuk menentukan persentase tunjangan
     static double hitungPersenTunjangan(char golongan) {
@@ -247,6 +255,139 @@ public class GajiKaryawan {
         return String.format("%.2f", nilai);
     }
 
+    // ==========================================
+    // P12: JAVA COLLECTION
+    // ==========================================
+
+    // P12: Menampilkan seluruh data karyawan
+    static void tampilkanSemuaKaryawan() {
+        System.out.println("\n===== DAFTAR KARYAWAN =====");
+
+        if (daftarKaryawan.isEmpty()) {
+            System.out.println("Belum ada data karyawan.");
+            return;
+        }
+
+        // P12: Perulangan for-each pada Collection
+        for (Karyawan k : daftarKaryawan) {
+            System.out.println(
+                "ID: " + k.getId()
+                + " | Nama: " + k.getNama()
+                + " | Jenis: " + k.getJenis()
+                + " | Gaji Pokok: " + k.getGajiPokok()
+            );
+        }
+    }
+
+    // P12: Mencari data menggunakan contains()
+    static void cariKaryawan(int id) {
+        Karyawan pencarian = new Karyawan(
+            id, "", 'A', false, 1, 0
+        );
+
+        if (daftarKaryawan.contains(pencarian)) {
+            for (Karyawan k : daftarKaryawan) {
+                if (k.getId() == id) {
+                    System.out.println("Data karyawan ditemukan.");
+                    System.out.println("ID: " + k.getId());
+                    System.out.println("Nama: " + k.getNama());
+                    System.out.println("Jenis: " + k.getJenis());
+                    System.out.println("Gaji pokok: " + k.getGajiPokok());
+                    return;
+                }
+            }
+        } else {
+            System.out.println("Data karyawan tidak ditemukan.");
+        }
+    }
+
+    // P12: Menghapus data menggunakan remove()
+    static void hapusKaryawan(int id) {
+        Karyawan dataHapus = new Karyawan(
+            id, "", 'A', false, 1, 0
+        );
+
+        if (daftarKaryawan.remove(dataHapus)) {
+            System.out.println("Data karyawan berhasil dihapus.");
+        } else {
+            System.out.println("Data karyawan tidak ditemukan.");
+        }
+    }
+
+    // P12: Menu pengelolaan Collection
+    static void menuCollection(Scanner input) {
+        int pilihan;
+
+        do {
+            System.out.println("\n===== MENU DATA KARYAWAN (P12) =====");
+            System.out.println("1. Tampilkan semua karyawan");
+            System.out.println("2. Cari karyawan berdasarkan ID");
+            System.out.println("3. Hapus data karyawan berdasarkan ID");
+            System.out.println("4. Hapus semua data karyawan");
+            System.out.println("5. Tampilkan jumlah data karyawan");
+            System.out.println("0. Kembali / Keluar");
+            System.out.print("Pilih menu: ");
+
+            try {
+                pilihan = Integer.parseInt(input.nextLine().trim());
+
+                switch (pilihan) {
+                    case 1:
+                        tampilkanSemuaKaryawan();
+                        break;
+
+                    case 2:
+                        int idCari = bacaInt(
+                            input, "Masukkan ID yang dicari: "
+                        );
+                        cariKaryawan(idCari);
+                        break;
+
+                    case 3:
+                        int idHapus = bacaInt(
+                            input, "Masukkan ID yang dihapus: "
+                        );
+                        hapusKaryawan(idHapus);
+                        break;
+
+                    case 4:
+                        daftarKaryawan.clear();
+                        System.out.println(
+                            "Semua data karyawan berhasil dihapus."
+                        );
+                        break;
+
+                    case 5:
+                        System.out.println(
+                            "Jumlah data karyawan: "
+                            + daftarKaryawan.size()
+                        );
+                        break;
+
+                    case 0:
+                        System.out.println(
+                            "Keluar dari menu Collection."
+                        );
+                        break;
+
+                    default:
+                        System.out.println(
+                            "Pilihan menu tidak tersedia."
+                        );
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Input menu harus berupa angka.");
+                pilihan = -1;
+            }
+
+        } while (pilihan != 0);
+    }
+
+    // ==========================================
+    // MAIN PROGRAM
+    // ==========================================
+
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
@@ -360,6 +501,23 @@ public class GajiKaryawan {
                     );
             }
 
+            // P12: Mengecek ID agar tidak terjadi data ganda
+            Karyawan dataPencarian = new Karyawan(
+                id, "", 'A', false, 1, 0
+            );
+
+            if (daftarKaryawan.contains(dataPencarian)) {
+                throw new IllegalArgumentException(
+                    "ID karyawan sudah terdaftar. Gunakan ID lain."
+                );
+            }
+
+            // P12: Menambahkan objek karyawan ke ArrayList
+            daftarKaryawan.add(k);
+            System.out.println(
+                "Data karyawan berhasil disimpan ke Collection."
+            );
+
             // P5: menggunakan setter
             k.setDepartemen("Keuangan");
 
@@ -401,10 +559,15 @@ public class GajiKaryawan {
                 totalGaji(gajiBersih, 12)
             );
 
+            // P12: Menjalankan menu pengelolaan data karyawan
+            menuCollection(input);
+
         } catch (IllegalArgumentException e) {
 
             // P11: menangani kesalahan validasi
-            System.out.println("\nTerjadi kesalahan: " + e.getMessage());
+            System.out.println(
+                "\nTerjadi kesalahan: " + e.getMessage()
+            );
 
         } catch (Exception e) {
 
@@ -534,6 +697,27 @@ class Karyawan {
 
     public void setDepartemen(String departemen) {
         this.departemen = departemen;
+    }
+
+    // P12: equals() membandingkan karyawan berdasarkan ID
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Karyawan)) {
+            return false;
+        }
+
+        Karyawan karyawan = (Karyawan) obj;
+        return id == karyawan.id;
+    }
+
+    // P12: hashCode() konsisten dengan equals()
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
     }
 }
 
